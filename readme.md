@@ -200,5 +200,5 @@ Secure deletion
 
 Centralized error handler
 
-#Author
-##Usman Niaz
+Author
+Usman Niaz
