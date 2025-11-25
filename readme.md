@@ -1,87 +1,91 @@
-📌 User Authentication, Token Management & Secure File Upload API (Express + JWT + Cloudinary)
-📖 Project Overview
+User Authentication, Token Management & Secure File Upload API
+(Express.js + JWT + Cloudinary)
+Project Overview
 
-This project is a Node.js + Express API that provides secure user authentication, token management, and file upload with access control.
-It uses JWT Access & Refresh Tokens, HTTP-only signed cookies, Multer, and Cloudinary to ensure only authorized users can upload, view, and delete their own files.
+This project is a Node.js + Express backend API that provides secure:
 
-This project is focused on teaching students how to build real-world secure backend functionality, including:
+User Authentication
 
-User registration & login
+Token Management (Access + Refresh Tokens)
 
-Token-based authentication
+Secure File Upload
 
-Cookie-based refresh token handling
+File Ownership & Access Control
 
-Secure protected routes
+It is built for learning real-world backend concepts, including:
 
-File upload to Cloudinary
+JWT-based auth
 
-User-specific file access and deletion
+Signed HTTP-only cookies
 
-Error handling and validation
+Multer for file handling
 
-🚀 Features
-🔐 User Authentication
+Cloudinary storage
 
-User Registration (POST /register)
+Protected routes
 
-User Login (POST /login)
+User-specific file CRUD
 
-Password hashing using bcrypt
+Error handling & middleware
 
-Tokens generated using JWT
+Features
+User Authentication
 
-🔑 Token Management
+Register (POST /register)
 
-Access Token (short-lived, sent to client)
+Login (POST /login)
 
-Refresh Token (long-lived, stored in DB + HTTP-only cookie)
+Password hashing with bcrypt
 
-Route to generate new access tokens using refresh token (POST /refresh)
+JWT access + refresh token generation
 
-Signed cookies using cookie-parser
+Token Management
 
-📤 File Upload & Cloudinary Integration
+Short-lived Access Token
 
-Protected file upload route (POST /upload)
+Long-lived Refresh Token (stored in DB)
 
-File storage using Cloudinary
+HTTP-only signed cookie for refresh tokens
 
-Multer used for file handling
+Token regeneration route: POST /refresh
 
-File data stored in DB including:
+File Uploads (Cloudinary + Multer)
+
+Protected upload route (POST /upload)
+
+Upload any file/image to Cloudinary
+
+Store file data in DB:
 
 secure_url
 
 public_id
 
-user (owner of file)
+owner (user)
 
-📁 File Retrieval & Deletion
+File Retrieval & Deletion
 
-GET /files → Get all files uploaded by logged-in user
+GET /files → Fetch files of logged-in user
 
-DELETE /files/:publicId → Delete a specific file (only if user owns it)
+DELETE /files/:publicId → Delete only owner’s file
 
-🧹 User Logout
+Logout
 
-POST /logout
+Refresh token removed from DB
 
-Removes refresh token from DB
+HTTP-only cookie cleared
 
-Clears HTTP-only cookie
+Security
 
-🛡 Security
+JWT Auth Middleware
 
-JWT Token validation middleware
+Signed cookies (cookie-parser)
 
-Signed cookies for refresh tokens
+Only owner can view or delete their files
 
-Users can only access/delete their own files
+Centralized custom error handling
 
-Custom error handling for clean error responses
-
-🛠 Tech Stack
+Tech Stack
 
 Node.js
 
@@ -89,20 +93,20 @@ Express.js
 
 MongoDB / Mongoose
 
+JWT (jsonwebtoken)
+
+bcrypt
+
+cookie-parser
+
 Multer
 
 Cloudinary SDK
 
-bcrypt
-
-JWT (jsonwebtoken)
-
-cookie-parser
-
 dotenv
 
-📦 Installation
-1️⃣ Install Dependencies
+Installation
+1️ Install Dependencies
 npm install
 
 2️⃣ Create .env File
@@ -121,19 +125,19 @@ COOKIE_SECRET=your_cookie_signing_secret
 ▶️ Running the Server
 npm run dev
 
-🧪 API Usage Guide
-👤 1. Register User
+API Usage Guide
+1. Register User
 
 POST /register
 
-Body
+Request Body
 {
   "name": "John",
   "email": "john@example.com",
   "password": "password123"
 }
 
-🔐 2. Login User
+2. Login User
 
 POST /login
 
@@ -149,60 +153,48 @@ Response
 }
 
 
-Refresh token is stored automatically in an HTTP-only signed cookie.
+Refresh token is automatically stored in a signed HTTP-only cookie.
 
 🔄 3. Refresh Access Token
 
 POST /refresh
+Uses signed cookie → returns new access token.
 
-Uses signed cookie to issue a new Access Token.
-
-📤 4. Upload File
+4. Upload File
 
 POST /upload
 
-Headers:
-
+Headers
 Authorization: Bearer <access_token>
 
+Form-Data
+file: <select file>
 
-Form-data:
-
-file: <select image>
-
-
-Response:
-
+Response
 {
   "secure_url": "",
   "public_id": ""
 }
 
-📁 5. Get All User Files
+5. Get All User Files
 
 GET /files
 
-Headers:
-
 Authorization: Bearer <access_token>
 
-❌ 6. Delete File
+6. Delete File
 
 DELETE /files/:publicId
 
-Headers:
-
 Authorization: Bearer <access_token>
 
-🚪 7. Logout User
+7. Logout User
 
-POST /logout
+Clears token cookie
 
-Clears refresh token cookie
+Removes refresh token from DB
 
-Removes token from DB
-
-🧰 Error Handling
+Error Handling
 
 Custom error classes:
 
@@ -212,20 +204,19 @@ Unauthenticated
 
 NotFound
 
-All errors return clean JSON responses
+All errors return clean JSON responses with proper status codes.
 
-Invalid or expired tokens are properly handled
+Expected Outcome
 
-🎯 Expected Outcome
-
-✔ Users can register & login
-✔ Secure JWT access token + refresh token workflow
-✔ Refresh tokens stored as signed cookies
-✔ Authenticated users can upload files
-✔ Users only access their own files
-✔ Users can delete only their own Cloudinary images
-✔ Unauthorized access is blocked
-✔ Full security + error handling
+✔ Fully secure JWT auth
+✔ HTTP-only cookie refresh flow
+✔ Protect routes
+✔ Upload files to Cloudinary
+✔ User-specific file access
+✔ Secure deletion by owner
+✔ Full error handling system
+Author
+Usman Niaz
 
 👨‍💻 Author
 
